@@ -1,0 +1,10 @@
+{
+  "exclude": [],
+  "forbid_suffixes": [
+    ".arc",
+    ".dat",
+    ".past",
+    ".sfo",
+    ".trp"
+  ]
+}

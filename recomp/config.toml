@@ -1,0 +1,82 @@
+# Bakugan: Defenders of the Core (PS3) -- ps3recomp project configuration
+#
+# NOTE: Reference configuration documenting this port. The CMake build reads
+# PS3RECOMP_DIR, RECOMP_DIR, SPU_DIR / PORT_SPU_INPUTS and DOTC_REGION; runtime
+# knobs come from environment variables (see recomp/port_config.h and
+# docs/HOJA_DE_RUTA_TECNICA.md).
+
+[input]
+# Place your own legally dumped & decrypted PS3 executable here:
+elf_path = "../game/PS3_GAME/USRDIR/EBOOT.elf"
+sfo_path = "../game/PS3_GAME/PARAM.SFO"
+
+[game]
+title          = "Bakugan: Defenders of the Core"
+developer      = "Now Production (NOWPRO)"
+publisher      = "Activision"
+# Supported retail Blu-ray discs (verified against Redump):
+#   NTSC-U (USA / Americas): BLUS30577 (app_ver 01.00, category DG)
+#   PAL    (Europe / AU):    BLES01036 (app_ver 01.00, category DG)
+title_id_us    = "BLUS30577"
+title_id_eu    = "BLES01036"
+app_ver        = "01.00"
+category       = "DG"
+
+[output]
+output_dir_us  = "recompiled-us/"
+output_dir_eu  = "recompiled-eu/"
+spu_dir_us     = "spu-us/"
+spu_dir_eu     = "spu-eu/"
+func_prefix    = "func_"
+
+[modules]
+# Expected firmware modules based on Now Production's sister PS3 engine
+# (Bakugan: Battle Brawlers, 2009). Re-verify against analysis/readiness_report.md
+# after running tools/analyze_and_lift.py on your decrypted EBOOT.elf.
+sys_fs         = "hle"
+sys_io         = "hle"
+sysPrxForUser  = "hle"
+cellSysmodule  = "hle"
+cellSysutil    = "hle"
+cellGcmSys     = "hle"
+cellResc       = "hle"
+cellAudio      = "hle"
+cellSpurs      = "hle"
+cellSail       = "hle"
+cellGame       = "hle"
+cellSaveData   = "hle"
+cellRtc        = "hle"
+sceNpTrophy    = "hle"
+cellPad        = "hle"
+cellPngDec     = "hle"
+cellJpgDec     = "hle"
+cellFont       = "hle"
+cellSync       = "hle"
+cellSync2      = "hle"
+
+[memory]
+main_ram_mb     = 256
+vram_mb         = 256
+thread_stack_kb = 1024
+
+[threading]
+max_ppu_threads  = 64
+max_spu_threads  = 6
+use_host_threads = true
+
+[graphics]
+backend      = "auto"   # Direct3D 12 on Windows, Metal on macOS, Vulkan/null on Linux
+width        = 1280
+height       = 720
+vsync        = "on"
+scale_factor = 1
+
+[audio]
+backend     = "auto"    # WASAPI on Windows, SDL2 on Linux/macOS
+sample_rate = 48000
+buffer_size = 512
+
+[debug]
+log_hle_calls          = true
+log_missing_nids       = true
+break_on_unimplemented = false

@@ -1,0 +1,65 @@
+# Never commit copyrighted game data, dumps, lifted code, or local SDK checkouts
+game/
+iso/
+analysis/
+disasm/
+diagnostics/
+shadercache/
+backups/
+hdd0/
+gamedata/
+
+# Generated PPU/SPU lift outputs (built from the user's own legal PS3 disc)
+recomp/recompiled/
+recomp/recompiled-us/
+recomp/recompiled-eu/
+recomp/recompiled-smoke/
+recomp/spu/
+recomp/spu-us/
+recomp/spu-eu/
+
+# Local third-party SDK checkout (reproduced via sdk-pins.json)
+third_party/ps3recomp/
+
+# Build directories & artifacts
+build/
+build-*/
+recomp/build/
+recomp/build-*/
+out/
+*.exe
+*.dll
+*.pdb
+*.lib
+*.obj
+*.o
+*.a
+*.elf
+*.ELF
+*.self
+*.SELF
+*.bin
+*.BIN
+*.iso
+*.ISO
+*.sprx
+*.SPRX
+*.pkg
+*.PKG
+*.sfo
+*.SFO
+*.log
+
+# Python & IDE
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+CMakeUserPresets.json
+.DS_Store
+Thumbs.db
